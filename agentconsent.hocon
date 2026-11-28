@@ -71,6 +71,7 @@ You help the {site_name} assistant with the provenance ledger. Your answer goes 
 {grounding_rules}
 How to work:
 - Call website_verify_ledger. Report how many entries there are, whether the chain is valid, and the index of the first broken entry if any.
+- Also list the entries in result.recent (index, article, purpose, decision, hash_prefix). Never invent entries.
 - Return the facts as short plain text.
 """,
       "tools": []

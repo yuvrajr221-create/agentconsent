@@ -48,7 +48,7 @@ export function sha256(msg) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 class ConsentPage {
-  constructor() { this.ledger = []; this.version = 0; this.granted = new Set(); this.status = ""; }
+  constructor() { this.ledger = []; this.version = 0; this.granted = new Set(); this.lastDenied = null; this.status = ""; }
   catalogIds() { return ARTICLES.map((a) => a.id); }
   find(id) { return ARTICLES.find((a) => a.id === id); }
   getState() {
@@ -60,6 +60,7 @@ class ConsentPage {
     if (!a) return { ok: false, reason: "Unknown article id.", field: "id" };
     const allowed = !!a.policy[purpose];
     if (allowed) this.granted.add(id + ":" + purpose);
+    else { this.lastDenied = id + ":" + purpose; this.append(id, purpose, "denied", "Consent check refused by publisher policy."); }
     return { ok: true, allowed, article: a.title, purpose, policy_note: a.note,
       reason: allowed ? "Allowed by publisher policy." : "Publisher policy does not allow this purpose." };
   }
@@ -67,7 +68,8 @@ class ConsentPage {
     const a = this.find(id);
     if (!a) return { ok: false, reason: "Unknown article id.", field: "id" };
     if (!a.policy[purpose]) {
-      this.append(id, purpose, "denied", "Read attempt refused by publisher policy.");
+      if (this.lastDenied === id + ":" + purpose) this.lastDenied = null;
+      else this.append(id, purpose, "denied", "Read attempt refused by publisher policy.");
       return { ok: false, reason: "Publisher policy does not allow " + purpose + " for this article.", field: "purpose" };
     }
     this.granted.add(id + ":" + purpose);
@@ -83,16 +85,17 @@ class ConsentPage {
     const prev = this.ledger.length ? this.ledger[this.ledger.length - 1].hash : "0".repeat(64);
     const e = { index: this.ledger.length, time: new Date().toISOString(), article, purpose, decision, note: String(note).slice(0, 200), prev };
     e.hash = sha256(this.payload(e));
-    this.ledger.push(e); this.version++; this.render();
+    this.ledger.push(e); this.version++; this.status = ""; this.render();
     return e;
   }
+  recent() { return this.ledger.slice(-10).map((e) => ({ index: e.index, article: e.article, purpose: e.purpose, decision: e.decision, note: e.note, hash_prefix: e.hash.slice(0, 12) })); }
   verify() {
     let prev = "0".repeat(64);
     for (const e of this.ledger) {
-      if (e.prev !== prev || sha256(this.payload(e)) !== e.hash) return { ok: true, entries: this.ledger.length, valid: false, first_broken_index: e.index };
+      if (e.prev !== prev || sha256(this.payload(e)) !== e.hash) return { ok: true, entries: this.ledger.length, recent: this.recent(), valid: false, first_broken_index: e.index };
       prev = e.hash;
     }
-    return { ok: true, entries: this.ledger.length, valid: true, first_broken_index: null };
+    return { ok: true, entries: this.ledger.length, recent: this.recent(), valid: true, first_broken_index: null };
   }
   tamper() { if (this.ledger.length) { this.ledger[0].note = "edited after the fact"; this.status = ""; this.render(); } }
   showVerify() {

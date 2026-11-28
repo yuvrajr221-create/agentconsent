@@ -58,7 +58,7 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant with the provenance ledger. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_verify_ledger. Report how many entries there are, whether the chain is valid, and the index of the first broken entry if any.\n- Return the facts as short plain text.\n",
+      "instructions": "\nYou help the {site_name} assistant with the provenance ledger. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_verify_ledger. Report how many entries there are, whether the chain is valid, and the index of the first broken entry if any.\n- Also list the entries in result.recent (index, article, purpose, decision, hash_prefix). Never invent entries.\n- Return the facts as short plain text.\n",
       "tools": []
     }
   ]
