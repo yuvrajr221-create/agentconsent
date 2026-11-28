@@ -1,0 +1,7 @@
+{
+  "protocol": "agentconsent-agent-mcp/v1",
+  "network": "agentconsent",
+  "front_man": "consent_coordinator",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

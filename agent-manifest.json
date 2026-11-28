@@ -1,0 +1,70 @@
+{
+  "brand": "AgentConsent Assistant",
+  "networks": [
+    {
+      "name": "agentconsent",
+      "front_man": "consent_coordinator",
+      "hocon": "./agentconsent.network.json",
+      "description": "Ask about the articles here; the assistant checks each publisher's consent policy first and logs a verifiable provenance ledger.",
+      "tags": ["agentic-website", "consent", "provenance"],
+      "sample_queries": [
+        "Summarize article 1 for me",
+        "Can I quote article 2 in my blog?",
+        "Show and verify the provenance ledger",
+        "Use article 3 to train a model"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "agentconsent-agent-mcp/v1",
+    "network": "agentconsent",
+    "front_man": "consent_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f766e" },
+  "linking": {
+    "protocol": "agentconsent-link/v1",
+    "exports": [
+      {
+        "network": "agentconsent",
+        "front_man": "consent_coordinator",
+        "aliases": ["agentconsent", "consent_coordinator"],
+        "url": "agentconsent"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "check_consent",
+      "read_article",
+      "record_provenance",
+      "verify_ledger"
+    ]
+  }
+}

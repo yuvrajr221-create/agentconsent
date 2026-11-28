@@ -1,0 +1,18 @@
+{
+  "protocol": "agentconsent-link/v1",
+  "exports": [
+    {
+      "network": "agentconsent",
+      "front_man": "consent_coordinator",
+      "aliases": [
+        "agentconsent",
+        "consent_coordinator"
+      ],
+      "url": "agentconsent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
