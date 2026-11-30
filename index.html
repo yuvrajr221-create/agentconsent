@@ -6,6 +6,7 @@
 <title>AgentConsent</title>
 <link rel="stylesheet" href="assistant.css">
 <script type="module" src="site.js"></script>
+<script type="module" src="extras.js"></script>
 <style>
 body{margin:0 auto;max-width:1100px;padding:24px 16px;font:16px/1.5 system-ui,sans-serif}
 .card{border:1px solid #cbd5d1;border-radius:10px;padding:12px;margin:10px 0}
@@ -25,6 +26,16 @@ button{padding:8px 14px;border-radius:8px;border:1px solid #0f766e;background:#f
 <section>
 <h2>Publisher consent policies</h2>
 <div id="articles"></div>
+<small id="policy-source"></small>
+</section>
+
+<section>
+<h2>Try without a key</h2>
+<p>No LLM needed: this runs the same consent check, article read and ledger that the agent uses.</p>
+<select id="demo-article"><option value="a1">Article 1</option><option value="a2">Article 2</option><option value="a3">Article 3</option></select>
+<select id="demo-purpose"><option>summarize</option><option>quote</option><option>train</option><option>commercial_use</option></select>
+<button id="btn-demo">Run check</button>
+<p id="demo-out" role="status"></p>
 </section>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
@@ -47,7 +58,11 @@ button{padding:8px 14px;border-radius:8px;border:1px solid #0f766e;background:#f
 <div id="ledger"></div>
 <button id="btn-verify">Verify chain</button>
 <button id="btn-tamper">Simulate tampering</button>
+<button id="btn-reset">Reset demo</button>
 <p id="chain-status" role="status"></p>
+<p>Ledger head: <code id="head-hash" style="word-break:break-all"></code> <button id="btn-copy-head">Copy head</button></p>
+<p><input id="saved-head" placeholder="Paste a saved head hash" style="width:100%;box-sizing:border-box;padding:8px"> <button id="btn-compare">Compare with saved head</button></p>
+<p id="head-status" role="status"></p>
 </section>
 </main>
 </body>

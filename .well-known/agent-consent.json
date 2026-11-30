@@ -1,0 +1,9 @@
+{
+  "version": "0.1",
+  "publisher": "AgentConsent demo publisher",
+  "articles": {
+    "a1": { "summarize": true,  "quote": true,  "train": false, "commercial_use": false, "note": "Open for summaries and quotes with credit to Asha Rao. No training, no commercial use." },
+    "a2": { "summarize": true,  "quote": false, "train": false, "commercial_use": false, "note": "Summaries only. No direct quotes, no training, no commercial use." },
+    "a3": { "summarize": false, "quote": false, "train": false, "commercial_use": false, "note": "No AI use of any kind. Human readers only." }
+  }
+}

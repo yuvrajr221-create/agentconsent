@@ -63,3 +63,20 @@ It was built and tested entirely on a phone using Termux.
 ## License
 
 MIT
+
+## What AgentConsent guarantees (and what it does not)
+
+Guaranteed by site code, whatever the model says:
+- An article that a policy forbids for a purpose is never returned to the agent for that purpose: `read_article` refuses.
+- Every allowed use and every refusal is appended to a SHA-256 hash chain.
+- The auditor recomputes the chain and reports where it first breaks.
+
+Not guaranteed:
+- A hash chain makes tampering evident, not impossible. Someone who rewrites the whole chain and recomputes every hash produces a chain that still verifies.
+- To catch that, copy the ledger head hash and keep it outside the page. "Compare with saved head" then reports whether that head is still in the chain.
+- The policy binds the agent only inside this site's actions.
+- The ledger is kept in the visitor's browser (localStorage) and can be cleared there.
+
+## Policies and no-key demo
+
+Policies are served from `.well-known/agent-consent.json`, and the page reads them from there (with built-in defaults as fallback). "Try without a key" runs the same check, read and ledger without any LLM.
